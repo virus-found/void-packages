@@ -1,0 +1,12 @@
+case "${ACTION}" in
+post)
+	for crt in usr/share/ca-certificates/russian-trusted/*.crt; do
+		[ -f "$crt" ] || continue
+		rel="russian-trusted/$(basename "$crt")"
+		if ! grep -Fxq "$rel" etc/ca-certificates.conf 2>/dev/null; then
+			echo "$rel" >> etc/ca-certificates.conf
+		fi
+	done
+	usr/bin/update-ca-certificates >/dev/null 2>&1
+	;;
+esac

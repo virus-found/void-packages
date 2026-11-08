@@ -1,0 +1,12 @@
+case "${ACTION}" in
+pre)
+	for crt in usr/share/ca-certificates/russian-trusted/*.crt; do
+		[ -f "$crt" ] || continue
+		rel="russian-trusted/$(basename "$crt")"
+		if [ -f etc/ca-certificates.conf ]; then
+			sed -i "\#^${rel}\$#d" etc/ca-certificates.conf
+		fi
+	done
+	usr/bin/update-ca-certificates --fresh >/dev/null 2>&1
+	;;
+esac

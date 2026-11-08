@@ -1,0 +1,18 @@
+# Template file for 'ca-certificates-russian-trusted'
+pkgname=ca-certificates-russian-trusted
+version=20261108
+revision=1
+depends="ca-certificates"
+conf_files="/etc/firefox/policies/policies.json"
+short_desc="Russian Trusted Root and Sub CA certificates (Mincifry)"
+maintainer="Evgenii Burmentev <vir.found@gmail.com>"
+license="Public Domain"
+homepage="https://www.gosuslugi.ru/crt"
+
+do_install() {
+	vmkdir usr/share/ca-certificates/russian-trusted
+	for crt in ${FILESDIR}/*.crt; do
+		vinstall "$crt" 644 usr/share/ca-certificates/russian-trusted
+	done
+	vinstall ${FILESDIR}/policies.json 644 etc/firefox/policies
+}

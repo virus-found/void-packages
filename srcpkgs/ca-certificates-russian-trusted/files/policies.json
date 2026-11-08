@@ -1,0 +1,16 @@
+{
+  "policies": {
+    "Certificates": {
+      "Install": [
+        "/usr/share/ca-certificates/russian-trusted/russian_trusted_root_ca_pem.crt",
+        "/usr/share/ca-certificates/russian-trusted/russian_trusted_sub_ca_pem.crt",
+        "/usr/share/ca-certificates/russian-trusted/russian_trusted_sub_ca_2024_pem.crt"
+      ]
+    },
+    "SecurityDevices": {
+      "Add": {
+        "p11-kit-trust": "/usr/lib/pkcs11/p11-kit-trust.so"
+      }
+    }
+  }
+}
