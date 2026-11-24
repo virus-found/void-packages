@@ -29,6 +29,8 @@ fi
 #depends+=" python3-yt-dlp-ejs"
 #depends=${depends%python3-yt-dlp-ejs*}
 _extra_field_repo=https://github.com/yt-dlp/yt-dlp.git
+# upstream nodejs.patch modifies release-only yt-dlp.1 manpage absent in git
+_extra_field_skip_patches=true
 conflicts="yt-dlp>=0"
 hostmakedepends+=" git"
 replaces="yt-dlp>=0"

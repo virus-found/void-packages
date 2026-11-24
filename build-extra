@@ -101,8 +101,13 @@ _sync_extra_pkgs() {
             ln -svn "$relpath_extra" "$relpath_extra_link" 2>/dev/null || true
 
             if [[ -e "$relpath_original" && "$relpath_original" != "$relpath_extra_link" ]] ; then
+                local rsync_args=(-a --exclude /template --delete)
+                if [[ -f "$extra_package/template" ]] && grep -Eq -- '^_extra_field_skip_patches=("true"|'\''true'\''|true)[[:space:]]*(#.*)?$' "$extra_package/template" ; then
+                    # hide upstream /patches on sender so --delete also purges stale synced patches
+                    rsync_args+=(--filter='H /patches')
+                fi
                 # rsync supplementary files to extra packages
-                rsync -a --exclude template --delete "$relpath_original/" "$extra_package"
+                rsync "${rsync_args[@]}" "$relpath_original/" "$extra_package"
             fi
         done
     )
@@ -174,7 +179,7 @@ update_extra_pkgs() {
         local template="$XBPS_EXTRA_SRCPKGDIR/$p/template"
         [[ -f "$template" ]] || template="$XBPS_SRCPKGDIR/$p/template"
 
-        unset _extra_field_repo _extra_field_repo_branch _extra_field_repo_commit git version
+        unset _extra_field_repo _extra_field_repo_branch _extra_field_repo_commit _extra_field_skip_patches git version
         # workaround for some variables possible missing in templates
         set +u ; source "$template" &>/dev/null || true ; set -u
 
