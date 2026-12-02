@@ -1009,7 +1009,7 @@ libwapcaplet.so.0 libwapcaplet-0.1.0_1
 libcss.so.0 libcss-0.1.1_1
 libhubbub.so.0 libhubbub-0.1.1_1
 libhs.so.5 vectorscan-5.4.11_1
-liblutok.so.3 lutok-0.4_1
+liblutok.so.4 lutok-0.7.1_1
 libmtdev.so.1 mtdev-1.1.2_1
 libcryptsetup.so.12 libcryptsetup-2.3.4_2
 libgusb.so.2 libgusb-0.1.3_1
@@ -1996,7 +1996,7 @@ libKF6Syndication.so.6 kf6-syndication-6.19.0_1
 libKF6SyntaxHighlighting.so.6 kf6-syntax-highlighting-6.19.0_1
 libKF6ThreadWeaver.so.6 kf6-threadweaver-6.19.0_1
 # KDE Plasma
-KDE_Plasma.6.8.3 kde-plasma-base-6.8.3_1
+KDE_Plasma.6.8.4 kde-plasma-base-6.8.4_1
 libKQuickImageEditor.so.1 kquickimageeditor-0.6.0_1
 libKNightTime.so.0 knighttime-6.5.1_1
 libklookandfeel.so.6 plasma-workspace-6.5.1_1
@@ -4663,7 +4663,7 @@ libngtcp2.so.16 ngtcp2-1.13.0_1
 libngtcp2_crypto_ossl.so.0 ngtcp2-1.13.0_1
 libprom.so prometheus-client-c-0.1.3_1
 libqlementine.so.1 qlementine-1.2.2_1
-libdatovka.so.8 libdatovka-0.7.0_1
+libdatovka.so.11 libdatovka-0.8.0_1
 libhyprutils.so.10 hyprutils-0.11.0_1
 libblake3.so.0 libblake3-1.8.2_1
 libsexp.so.1 sfsexp-1.4.1_1
