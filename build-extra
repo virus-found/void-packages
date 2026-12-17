@@ -124,6 +124,13 @@ _update_void_packages() {
     if [[ "${do_stash:-}" == true ]] ; then git stash pop --index ; fi
 }
 
+_save_pkg_lists() {
+    # store non-required packages in the file
+    xbps-query -m | rev | cut -d - -f 2- | rev > ~/.xbps-manual-pkgs || true
+    # store restricted packages (both installed and not) in the file
+    grep -rl 'restricted=' srcpkgs/ | cut -d '/' -f2 > ~/.xbps-all-restricted-pkgs || true
+}
+
 _update_system() {
     _update_void_packages
     _sync_extra_pkgs
@@ -133,6 +140,11 @@ _update_system() {
     sudo xbps-remove -v -o
     _chapter 'update build env'
     ./xbps-src bootstrap-update
+}
+
+up() {
+    _update_system
+    _save_pkg_lists
 }
 
 restore_templates() {
@@ -310,10 +322,7 @@ update_extra_pkgs() {
         fi
     fi
 
-    # store non-required packages in the file
-    xbps-query -m | rev | cut -d - -f 2- | rev > ~/.xbps-manual-pkgs || true
-    # store restricted packages (both installed and not) in the file
-    grep -rl 'restricted=' srcpkgs/ | cut -d '/' -f2 > ~/.xbps-all-restricted-pkgs || true
+    _save_pkg_lists
 
     # call explicitly right away so we don't rely entirely on EXIT trap
     restore_templates
@@ -339,6 +348,13 @@ cleanup() {
     _chapter 'cleanup success'
 }
 
+_parse_up_flags() {
+    extra_args=()
+    for arg in "$@" ; do
+        [[ "$arg" == "-y" ]] && all=true || extra_args+=("$arg")
+    done
+}
+
 #
 # Main switch
 #
@@ -346,11 +362,25 @@ cwd_before_main_script=$(pwd)
 case ${1:-} in
     up )
         shift
-        extra_args=()
-        for arg in "$@"; do
-            [[ "$arg" == "-y" ]] && all=true || extra_args+=("$arg")
-        done
-        update_extra_pkgs "${extra_args[@]:-}" ;;
+        _parse_up_flags "$@"
+        if (( ${#extra_args[@]} > 0 )) ; then
+            echo "${0##*/}: unexpected arguments for up: ${extra_args[*]} (use 'git up' for extra packages)"
+            cd "$cwd_before_main_script"
+            exit 1
+        fi
+        up ;;
+    git )
+        shift
+        case ${1:-} in
+            up )
+                shift
+                _parse_up_flags "$@"
+                update_extra_pkgs "${extra_args[@]:-}" ;;
+            * )
+                echo "${0##*/}: invalid parameter git ${1:-}"
+                cd "$cwd_before_main_script"
+                exit 1 ;;
+        esac ;;
     cleanup )
         cleanup ;;
     * )
